@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>T-Shirt Pattern Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>👕 T-Shirt Pattern Predictor</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if img_path %}
+        <img src="{{ img_path }}" class="preview">
+    {% endif %}
+
+    {% if result %}
+        <h3>🎯 Top-3 Predictions</h3>
+        <ul>
+            {% for name, prob in result.top3 %}
+                <li>{{ name }} — {{ "%.2f"|format(prob*100) }}%</li>
+            {% endfor %}
+        </ul>
+
+        <h3>🎨 Color: {{ result.color }}</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
